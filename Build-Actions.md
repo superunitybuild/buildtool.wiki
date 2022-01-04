@@ -12,7 +12,7 @@ While each BuildAction will have its own set of options related to whatever purp
 ## Creating a BuildAction
 
 To create a new BuildAction:
-* Create a class that inherits from `BuildAction`.
+* Create a class that inherits from `BuildAction`. _You must place this class in an 'Editor' folder or include it in an assembly that supports the 'Editor' platform for it to run._
 * Override `Execute` and/or `PerBuildExecute` with your new functionality. As the names and method signatures imply, the `Execute` method is intended to run before/after all builds and `PerBuildExecute` will run before/after each individual build.
 * Implement one or more of the following interfaces: `IPreBuildAction`, `IPreBuildPerPlatformAction`, `IPostBuildAction`, `IPostBuildPerPlatformAction`. There's nothing to actually implement with any of them. SuperUnityBuild just uses it to identify where your BuildAction is allowed to be used. If you don't implement at least one of these, you won't see your BuildAction available for selection in SuperUnityBuild.
 * If you need to customize the inspector appearance, override `DrawProperties`. Be aware when doing this that if you call `base.DrawProperties`, it will be unaware of which properties you've already displayed and this may cause properties to appear twice. In this case, it's recommended to either draw all of the property fields yourself and not call `base.DrawProperties` or apply the [HideInInspector] attribute to any properties that you show yourself as this will cause the base class to not automatically draw fields for them.
